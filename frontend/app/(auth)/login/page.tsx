@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -150,7 +150,7 @@ export default function LoginPage() {
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-sm font-semibold text-gray-700">Password</label>
-              <Link href="/reset-password" className="text-xs text-indigo-500 hover:text-indigo-700 font-medium transition-colors">
+              <Link prefetch={false} href="/reset-password" className="text-xs text-indigo-500 hover:text-indigo-700 font-medium transition-colors">
                 Forgot password?
               </Link>
             </div>
@@ -194,7 +194,7 @@ export default function LoginPage() {
 
         <p className="text-center text-sm text-gray-500 mt-5">
           Don&apos;t have an account?{' '}
-          <Link href="/register" className="text-indigo-600 font-semibold hover:text-indigo-800 transition-colors">
+          <Link prefetch={false} href="/register" className="text-indigo-600 font-semibold hover:text-indigo-800 transition-colors">
             Create one
           </Link>
         </p>

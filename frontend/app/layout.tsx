@@ -5,6 +5,7 @@ import SidebarRight from '@/components/SidebarRight';
 import { Inter, Noto_Sans_Thai } from 'next/font/google';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import BackendLoader from '@/components/BackendLoader';
 
 // const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const notoThai = Noto_Sans_Thai({ subsets: ['thai'], variable: '--font-noto-thai' });
@@ -38,7 +39,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <main className={`flex-1 flex flex-col relative min-w-0 bg-linear-to-br from-blue-600 via-purple-600 to-indigo-800 ${isAuthPage || isProfile ? 'p-0' : 'p-3'
           }`}>
-          {children}
+          <BackendLoader>
+            {children}
+          </BackendLoader>
         </main>
 
         {showRightSidebar && (

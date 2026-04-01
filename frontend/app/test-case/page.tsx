@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -31,7 +31,7 @@ const MODELS: { id: ModelType; label: string; desc: string; badge: string; badge
   },
 ];
 
-export default function TestCasePage() {
+function TestCasePage() {
   const [selectedModel, setSelectedModel] = useState<ModelType>('local');
   const [showModelPicker, setShowModelPicker] = useState(false);
   
@@ -645,5 +645,14 @@ export default function TestCasePage() {
         </form>
       </div>
     </div>
+  );
+}
+
+export default function TestCasePageSus() {
+  return (
+    // You can replace the fallback <div> with a custom loading spinner component if you have one
+    <Suspense fallback={<div className="p-8 text-center text-gray-500">Loading...</div>}>
+      <TestCasePage />
+    </Suspense>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {
   Terminal, Loader2, Copy, Download, Trash2,
@@ -35,7 +35,7 @@ type Message = {
   error?: string;
 };
 
-export default function TestScriptPage() {
+function TestScriptPage() {
   const [selectedModel, setSelectedModel] = useState<ModelType>('local');
   const [showModelPicker, setShowModelPicker] = useState(false);
   const [noHfKeyWarning, setNoHfKeyWarning] = useState(false);
@@ -484,5 +484,14 @@ export default function TestScriptPage() {
         </div>
       </form>
     </div>
+  );
+}
+
+export default function TestScriptPageSus() {
+  return (
+    // You can replace the fallback <div> with a custom loading spinner component if you have one
+    <Suspense fallback={<div className="p-8 text-center text-gray-500">Loading...</div>}>
+      <TestScriptPage />
+    </Suspense>
   );
 }

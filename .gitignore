@@ -43,6 +43,10 @@ Thumbs.db
 # --- Electron / Build ---
 dist/
 *.executable
+backend_api.spec
+backend/build
+electron.js
+frontend/release
 
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 

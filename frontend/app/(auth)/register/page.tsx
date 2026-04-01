@@ -212,7 +212,7 @@ export default function RegisterPage() {
         <p className="text-center text-sm text-gray-500 mt-5">
           Already have an account?{' '}
           {/* Changed link color to blue */}
-          <Link href="/login" className="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+          <Link prefetch={false} href="/login" className="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
             Sign in
           </Link>
         </p>

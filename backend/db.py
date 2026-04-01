@@ -1,10 +1,17 @@
-from sqlmodel import SQLModel, create_engine
+import os
+from pathlib import Path
+from sqlmodel import SQLModel, create_engine # or from sqlalchemy import create_engine
 
-SQLITE_FILE_NAME = "database/relational/database.db"
-DATABASE_URL = f"sqlite:///{SQLITE_FILE_NAME}"
+# 1. Define a writable directory in the user's home folder
+app_dir = Path.home() / ".eztest" 
+app_dir.mkdir(parents=True, exist_ok=True) # Creates the folder if it doesn't exist
 
-# check_same_thread=False is needed for SQLite in multithreaded web apps
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+# 2. Set the absolute path for the SQLite file
+db_path = app_dir / "database.db"
+sqlite_url = f"sqlite:///{db_path}"
+
+# 3. Create the engine
+engine = create_engine(sqlite_url, connect_args={"check_same_thread": False})
 
 def create_db_and_tables():
     SQLModel.metadata.create_all(engine)
