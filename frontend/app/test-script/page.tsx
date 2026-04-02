@@ -304,7 +304,7 @@ function TestScriptPage() {
               {noCloudConfigWarning && (
                 <div className="mx-2 mb-2 px-3 py-2.5 bg-red-500/20 border border-red-500/40 rounded-xl flex items-center gap-2 animate-in fade-in">
                   <AlertCircle size={14} className="text-red-400 shrink-0" />
-                  <span className="text-red-400 text-xs font-bold">⚠️ HF Key & Endpoint required — please set them in Profile</span>
+                  <span className="text-red-400 text-xs font-bold">HF Key & Endpoint required — please set them in Profile</span>
                 </div>
               )}
 
