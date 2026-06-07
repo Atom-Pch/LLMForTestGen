@@ -91,7 +91,8 @@ yarn-error.log*
 next-env.d.ts
 
 # Evaluation
-eval
+.venv
+.deepeval
 
 # pdf
 *.pdf

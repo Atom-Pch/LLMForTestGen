@@ -1,0 +1,202 @@
+{
+    "cases": [
+        {
+            "id": "TC-001",
+            "scenario": "Verify successful view of profile information",
+            "steps": [
+                "Navigate to the user's profile page",
+                "Locate and verify the displayed personal details"
+            ],
+            "data": null,
+            "expected": [
+                "Profile information is displayed correctly",
+                "All fields match the stored data"
+            ],
+            "actual": null,
+            "prerequisites": [
+                "User is logged in",
+                "Profile data exists"
+            ],
+            "status": null
+        },
+        {
+            "id": "TC-002",
+            "scenario": "Verify successful editing of profile information",
+            "steps": [
+                "Locate the edit button for a specific field",
+                "Enter new data into the field",
+                "Click the save/update button"
+            ],
+            "data": [
+                "Name: John Doe",
+                "Email: john.doe@example.com"
+            ],
+            "expected": [
+                "Data is successfully updated in the database",
+                "Updated information is reflected on the profile page"
+            ],
+            "actual": null,
+            "prerequisites": [
+                "User is logged in",
+                "Profile data exists"
+            ],
+            "status": null
+        },
+        {
+            "id": "TC-003",
+            "scenario": "Verify validation for required fields during profile editing",
+            "steps": [
+                "Attempt to save a profile with an empty required field (e.g., email)"
+            ],
+            "data": [
+                "Email: "
+            ],
+            "expected": [
+                "Validation error is displayed for the empty field",
+                "Save button remains disabled"
+            ],
+            "actual": null,
+            "prerequisites": [
+                "User is logged in",
+                "Profile data exists"
+            ],
+            "status": null
+        },
+        {
+            "id": "TC-004",
+            "scenario": "Verify editing of profile information with special characters",
+            "steps": [
+                "Enter a name or email containing special characters (e.g., @#$%)"
+            ],
+            "data": [
+                "Name: User@#$%"
+            ],
+            "expected": [
+                "Data is accepted and stored successfully",
+                "No validation errors occur"
+            ],
+            "actual": null,
+            "prerequisites": [
+                "User is logged in",
+                "Profile data exists"
+            ],
+            "status": null
+        },
+        {
+            "id": "TC-005",
+            "scenario": "Verify editing of profile information with maximum length limits",
+            "steps": [
+                "Enter a name or email exceeding the system-defined maximum length"
+            ],
+            "data": [
+                "Name: A very long name that exceeds the maximum allowed characters"
+            ],
+            "expected": [
+                "System enforces the maximum length limit",
+                "Data is truncated to fit within the limit"
+            ],
+            "actual": null,
+            "prerequisites": [
+                "User is logged in",
+                "Profile data exists"
+            ],
+            "status": null
+        },
+        {
+            "id": "TC-006",
+            "scenario": "Verify editing of profile information with invalid email format",
+            "steps": [
+                "Enter an invalid email address (e.g., no @ symbol)"
+            ],
+            "data": [
+                "Email: invalid-email"
+            ],
+            "expected": [
+                "Validation error is displayed for the invalid email format"
+            ],
+            "actual": null,
+            "prerequisites": [
+                "User is logged in",
+                "Profile data exists"
+            ],
+            "status": null
+        },
+        {
+            "id": "TC-007",
+            "scenario": "Verify editing of profile information with existing email conflicts",
+            "steps": [
+                "Attempt to save a new email that already exists for another user"
+            ],
+            "data": [
+                "Email: existing-user@example.com"
+            ],
+            "expected": [
+                "System prevents the update due to the email conflict"
+            ],
+            "actual": null,
+            "prerequisites": [
+                "User is logged in",
+                "Profile data exists"
+            ],
+            "status": null
+        },
+        {
+            "id": "TC-008",
+            "scenario": "Verify editing of profile information with empty values",
+            "steps": [
+                "Enter an empty value for a field that allows empty values"
+            ],
+            "data": [
+                "Name: "
+            ],
+            "expected": [
+                "Empty value is accepted and stored successfully"
+            ],
+            "actual": null,
+            "prerequisites": [
+                "User is logged in",
+                "Profile data exists"
+            ],
+            "status": null
+        },
+        {
+            "id": "TC-009",
+            "scenario": "Verify editing of profile information with non-alphanumeric characters",
+            "steps": [
+                "Enter a name or email containing only non-alphanumeric characters (e.g., symbols, spaces)"
+            ],
+            "data": [
+                "Name: !@#$%"
+            ],
+            "expected": [
+                "Data is accepted and stored successfully"
+            ],
+            "actual": null,
+            "prerequisites": [
+                "User is logged in",
+                "Profile data exists"
+            ],
+            "status": null
+        },
+        {
+            "id": "TC-010",
+            "scenario": "Verify editing of profile information with URL format",
+            "steps": [
+                "Enter a URL into the profile field"
+            ],
+            "data": [
+                "Website: https://example.com"
+            ],
+            "expected": [
+                "URL is accepted and stored successfully"
+            ],
+            "actual": null,
+            "prerequisites": [
+                "User is logged in",
+                "Profile data exists"
+            ],
+            "status": null
+        }
+    ],
+    "retrieved_context": "No specific documentation provided. Rely on general QA best practices."
+}
